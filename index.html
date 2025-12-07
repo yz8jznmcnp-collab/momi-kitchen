@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Momi Kitchen Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .menu-item {
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    input, button, textarea {
+      margin-top: 5px;
+      width: 100%;
+      padding: 8px;
+      font-size: 14px;
+    }
+    button {
+      background: #ff914d;
+      border: none;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #ff7b22;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Momi Kitchen Menu</h1>
+
+  <label>Nama Pemesan:</label>
+  <input id="nama" placeholder="Isi nama kamu">
+
+  <div class="menu-item">
+    <strong>Bakmi Babi Jamur — 18K</strong>
+    <input type="number" id="b1" placeholder="Jumlah">
+  </div>
+
+  <div class="menu-item">
+    <strong>Bakmi Babi Jamur Charsiu — 20K</strong>
+    <input type="number" id="b2" placeholder="Jumlah">
+  </div>
+
+  <div class="menu-item">
+    <strong>Bakmi Babi Lengkap — 25K</strong>
+    <input type="number" id="b3" placeholder="Jumlah">
+  </div>
+
+  <div class="menu-item">
+    <strong>Pangsit Kuah (3) — 10K</strong>
+    <input type="number" id="b4" placeholder="Jumlah">
+  </div>
+
+  <div class="menu-item">
+    <strong>Pangsit Goreng (3) — 10K</strong>
+    <input type="number" id="b5" placeholder="Jumlah">
+  </div>
+
+  <label>Catatan:</label>
+  <textarea id="catatan" placeholder="Misal: pedes dikit, jangan kecap, dll"></textarea>
+
+  <button onclick="kirimPesanan()">KIRIM PESANAN</button>
+
+  <script>
+    function kirimPesanan() {
+      const urlAPI = "https://script.google.com/macros/s/AKfycbzu3JziNdCjy8K935GP4gaGf4bhZ0Mnklbr4zmy93eRvY2H9AAjHjX9zsVes7_earp-hw/exec";
+
+      const nama = document.getElementById("nama").value;
+      const jumlah = `
+        Bakmi Babi Jamur: ${document.getElementById("b1").value}
+        Bakmi Babi Jamur Charsiu: ${document.getElementById("b2").value}
+        Bakmi Babi Lengkap: ${document.getElementById("b3").value}
+        Pangsit Kuah: ${document.getElementById("b4").value}
+        Pangsit Goreng: ${document.getElementById("b5").value}
+      `;
+      const catatan = document.getElementById("catatan").value;
+
+      fetch(urlAPI, {
+        method: "POST",
+        body: JSON.stringify({
+          nama: nama,
+          menu: "Pesanan Momi Kitchen",
+          jumlah: jumlah,
+          catatan: catatan
+        })
+      })
+      .then(res => alert("Pesanan berhasil dikirim!"))
+      .catch(err => alert("Gagal mengirim pesanan."));
+    }
+  </script>
+
+</body>
+</html>
